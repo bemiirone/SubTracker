@@ -13,7 +13,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
       <div class="rounded-xl bg-white border border-gray-200 p-5 shadow-sm">
         <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Monthly Total</p>
-        <p class="text-2xl font-bold text-gray-900">{{ sub.monthlyTotal() | currency }}</p>
+        <p class="text-2xl font-bold text-gray-900">{{ sub.monthlyTotal() | currency: 'GBP' }}</p>
       </div>
       <div class="rounded-xl bg-white border border-gray-200 p-5 shadow-sm">
         <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Active Subscriptions</p>
@@ -29,6 +29,19 @@
         }
       </div>
     </div>
+
+    @if (sub.activeSubscriptions().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="rounded-xl bg-white border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs text-gray-500 uppercase tracking-wide mb-4">Monthly Cost per Subscription</p>
+          <canvas baseChart [data]="barChartData()" [options]="barChartOptions" type="bar"></canvas>
+        </div>
+        <div class="rounded-xl bg-white border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs text-gray-500 uppercase tracking-wide mb-4">Spend by Category</p>
+          <canvas baseChart [data]="chartData()" [options]="chartOptions" type="doughnut"></canvas>
+        </div>
+      </div>
+    }
 
     <a routerLink="/subscriptions"
        class="inline-block rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
