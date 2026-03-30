@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 import { SubscriptionService } from '../../core/services/subscription.service';
 import { SubscriptionFormComponent } from './subscription-form.component';
 import { Subscription } from '../../shared/models/subscription.model';
@@ -12,6 +13,7 @@ import { Subscription } from '../../shared/models/subscription.model';
 })
 export class SubscriptionListComponent implements OnInit {
   protected sub = inject(SubscriptionService);
+  private toastr = inject(ToastrService);
 
   protected showForm = signal(false);
   protected editTarget = signal<Subscription | null>(null);
@@ -37,6 +39,11 @@ export class SubscriptionListComponent implements OnInit {
 
   protected async deleteSubscription(id: string) {
     if (!window.confirm('Delete this subscription?')) return;
-    await this.sub.remove(id);
+    try {
+      await this.sub.remove(id);
+      this.toastr.success('Subscription deleted');
+    } catch (e) {
+      this.toastr.error(e instanceof Error ? e.message : 'Could not delete subscription');
+    }
   }
 }

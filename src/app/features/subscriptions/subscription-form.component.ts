@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 import { SubscriptionService } from '../../core/services/subscription.service';
 import { Subscription, SubscriptionInsert } from '../../shared/models/subscription.model';
 
@@ -15,6 +16,7 @@ export class SubscriptionFormComponent implements OnInit {
 
   private fb = inject(FormBuilder);
   private sub = inject(SubscriptionService);
+  private toastr = inject(ToastrService);
 
   protected readonly currencies = ['GBP', 'USD', 'EUR', 'CAD', 'AUD', 'JPY', 'CHF'];
 
@@ -67,12 +69,16 @@ export class SubscriptionFormComponent implements OnInit {
     try {
       if (this.isEditMode) {
         await this.sub.update(this.subscription!.id, payload);
+        this.toastr.success('Subscription updated');
       } else {
         await this.sub.add(payload);
+        this.toastr.success('Subscription added');
       }
       this.closed.emit();
     } catch (e) {
-      this.error.set(e instanceof Error ? e.message : 'Something went wrong');
+      const msg = e instanceof Error ? e.message : 'Something went wrong';
+      this.toastr.error(msg);
+      this.error.set(msg);
     } finally {
       this.saving.set(false);
     }
