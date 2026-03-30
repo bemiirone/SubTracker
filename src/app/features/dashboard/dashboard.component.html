@@ -1,0 +1,43 @@
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+  @if (isDueSoon()) {
+    <div class="mb-6 flex items-center gap-3 rounded-lg bg-yellow-50 border border-yellow-300 px-4 py-3 text-yellow-800">
+      <span class="font-semibold">&#9888; Upcoming payment:</span>
+      <span>{{ sub.upcomingPayment()?.name }} is due on {{ sub.upcomingPayment()?.next_payment_date | date:'dd/MM/yyyy' }}</span>
+    </div>
+  }
+
+  @if (sub.loading()) {
+    <p class="text-gray-500 text-sm">Loading...</p>
+  } @else {
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="rounded-xl bg-white border border-gray-200 p-5 shadow-sm">
+        <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Monthly Total</p>
+        <p class="text-2xl font-bold text-gray-900">{{ sub.monthlyTotal() | currency }}</p>
+      </div>
+      <div class="rounded-xl bg-white border border-gray-200 p-5 shadow-sm">
+        <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Active Subscriptions</p>
+        <p class="text-2xl font-bold text-gray-900">{{ sub.activeSubscriptions().length }}</p>
+      </div>
+      <div class="rounded-xl bg-white border border-gray-200 p-5 shadow-sm">
+        <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Next Payment</p>
+        @if (sub.upcomingPayment(); as next) {
+          <p class="text-lg font-semibold text-gray-900">{{ next.name }}</p>
+          <p class="text-sm text-gray-500">{{ next.next_payment_date | date:'dd/MM/yyyy' }}</p>
+        } @else {
+          <p class="text-gray-400 text-sm">None</p>
+        }
+      </div>
+    </div>
+
+    <a routerLink="/subscriptions"
+       class="inline-block rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+      Manage Subscriptions
+    </a>
+  }
+
+  @if (sub.error()) {
+    <p class="mt-4 text-sm text-red-500">{{ sub.error() }}</p>
+  }
+
+</div>

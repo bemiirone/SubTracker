@@ -1,0 +1,91 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+  <div class="w-full max-w-md rounded-xl bg-white shadow-xl">
+
+    <div class="border-b border-gray-200 px-6 py-4">
+      <h2 class="text-base font-semibold text-gray-900">
+        {{ isEditMode ? 'Edit Subscription' : 'Add Subscription' }}
+      </h2>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="px-6 py-5 space-y-4">
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+        <input formControlName="name" type="text" placeholder="Netflix"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <p class="mt-1 text-xs text-red-500">Name is required.</p>
+        }
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Cost</label>
+          <input formControlName="cost" type="number" min="0" step="0.01"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          @if (form.controls.cost.invalid && form.controls.cost.touched) {
+            <p class="mt-1 text-xs text-red-500">Enter a valid cost.</p>
+          }
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Currency</label>
+          <select formControlName="currency"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            @for (c of currencies; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Cycle</label>
+          <select formControlName="cycle"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+          <input formControlName="start_date" type="date"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          @if (form.controls.start_date.invalid && form.controls.start_date.touched) {
+            <p class="mt-1 text-xs text-red-500">Start date is required.</p>
+          }
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Category <span class="text-gray-400 font-normal">(optional)</span></label>
+        <input formControlName="category" type="text" placeholder="Streaming, Software…"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      @if (isEditMode) {
+        <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+          <input formControlName="is_active" type="checkbox" class="rounded" />
+          Active
+        </label>
+      }
+
+      @if (error()) {
+        <p class="text-sm text-red-500">{{ error() }}</p>
+      }
+
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" (click)="closed.emit()"
+          class="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="saving()"
+          class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
+          {{ saving() ? 'Saving…' : (isEditMode ? 'Save Changes' : 'Add Subscription') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
