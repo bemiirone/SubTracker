@@ -43,3 +43,8 @@ Thumbs.db
 
 # Environment files (contain Supabase credentials)
 src/environments/
+
+# Claude Code project files
+.claude/
+CLAUDE.md
+spec.md
