@@ -9,7 +9,29 @@
   </div>
 
   @if (sub.loading()) {
-    <p class="text-gray-500 text-sm">Loading...</p>
+    <div class="animate-pulse rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <table class="min-w-full divide-y divide-gray-200 text-sm">
+        <thead class="bg-gray-50">
+          <tr>
+            @for (_ of [1,2,3,4,5,6]; track $index) {
+              <th class="px-4 py-3"><div class="h-3 bg-gray-200 rounded w-16"></div></th>
+            }
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 bg-white">
+          @for (_ of [1,2,3,4,5]; track $index) {
+            <tr>
+              <td class="px-4 py-3"><div class="h-3 bg-gray-200 rounded w-28"></div></td>
+              <td class="px-4 py-3"><div class="h-3 bg-gray-200 rounded w-16"></div></td>
+              <td class="px-4 py-3"><div class="h-3 bg-gray-200 rounded w-16"></div></td>
+              <td class="px-4 py-3"><div class="h-3 bg-gray-200 rounded w-24"></div></td>
+              <td class="px-4 py-3"><div class="h-5 bg-gray-200 rounded-full w-14"></div></td>
+              <td class="px-4 py-3"><div class="h-3 bg-gray-200 rounded w-16"></div></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   } @else if (sub.subscriptions().length === 0) {
     <div class="rounded-xl border border-dashed border-gray-300 p-12 text-center text-gray-400">
       <p class="text-sm">No subscriptions yet.</p>
