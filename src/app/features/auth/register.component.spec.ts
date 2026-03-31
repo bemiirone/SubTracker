@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideRouter } from '@angular/router';
+import { signal } from '@angular/core';
 import { RegisterComponent } from './register.component';
+import { AuthService } from '../../core/services/auth.service';
 
 describe('RegisterComponent', () => {
   let component: RegisterComponent;
@@ -8,7 +10,11 @@ describe('RegisterComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegisterComponent]
+      imports: [RegisterComponent],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: { isLoggedIn: signal(false), user: signal(null), signUp: async () => {} } },
+      ],
     })
     .compileComponents();
 

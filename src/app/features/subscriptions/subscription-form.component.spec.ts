@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { signal } from '@angular/core';
+import { provideToastr } from 'ngx-toastr';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import { SubscriptionFormComponent } from './subscription-form.component';
+import { SubscriptionService } from '../../core/services/subscription.service';
 
 describe('SubscriptionFormComponent', () => {
   let component: SubscriptionFormComponent;
@@ -8,7 +11,20 @@ describe('SubscriptionFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SubscriptionFormComponent]
+      imports: [SubscriptionFormComponent],
+      providers: [
+        provideAnimations(),
+        provideToastr(),
+        {
+          provide: SubscriptionService,
+          useValue: {
+            subscriptions: signal([]),
+            loading: signal(false),
+            add: async () => {},
+            update: async () => {},
+          },
+        },
+      ],
     })
     .compileComponents();
 
