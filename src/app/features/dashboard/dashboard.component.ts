@@ -38,7 +38,7 @@ export class DashboardComponent implements OnInit {
         backgroundColor: subs.map((_, i) => CHART_COLOURS[i % CHART_COLOURS.length]),
       }],
     };
-  });
+  }, { equal: chartDataEqual });
 
   protected barChartOptions: ChartOptions<'bar'> = {
     responsive: true,
@@ -56,7 +56,7 @@ export class DashboardComponent implements OnInit {
       labels: [...totals.keys()],
       datasets: [{ data: [...totals.values()] }],
     };
-  });
+  }, { equal: chartDataEqual });
 
   protected chartOptions: ChartOptions<'doughnut'> = {
     plugins: { legend: { position: 'bottom' } },
@@ -66,5 +66,9 @@ export class DashboardComponent implements OnInit {
   ngOnInit() {
     this.sub.load();
   }
+}
+
+function chartDataEqual(a: ChartData, b: ChartData): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
 }
 

@@ -1,23 +1,28 @@
-import { Injectable, inject, signal, computed } from '@angular/core';
+import { Injectable, inject, signal, computed, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Session, User } from '@supabase/supabase-js';
 import { SupabaseService } from './supabase.service';
 
 @Injectable({ providedIn: 'root' })
-export class AuthService {
+export class AuthService implements OnDestroy {
   private supabase = inject(SupabaseService).client;
   private router = inject(Router);
 
   private _session = signal<Session | null>(null);
+  private _authListener: { unsubscribe: () => void };
 
   readonly user = computed<User | null>(() => this._session()?.user ?? null);
   readonly isLoggedIn = computed(() => this._session() !== null);
 
   constructor() {
-    // Keep session in sync with Supabase auth state changes
-    this.supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = this.supabase.auth.onAuthStateChange((_event, session) => {
       this._session.set(session);
     });
+    this._authListener = subscription;
+  }
+
+  ngOnDestroy() {
+    this._authListener.unsubscribe();
   }
 
   // Called once by provideAppInitializer before routing starts
