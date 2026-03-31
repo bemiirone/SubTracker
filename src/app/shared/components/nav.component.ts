@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
@@ -6,6 +6,7 @@ import { AuthService } from '../../core/services/auth.service';
   selector: 'app-nav',
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './nav.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavComponent {
   protected auth = inject(AuthService);

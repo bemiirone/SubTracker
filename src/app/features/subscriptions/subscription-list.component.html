@@ -66,9 +66,17 @@
                   <span class="inline-block rounded-full bg-gray-100 dark:bg-gray-700 px-2 py-0.5 text-xs font-medium text-gray-500 dark:text-gray-400">Inactive</span>
                 }
               </td>
-              <td class="px-4 py-3 flex gap-3">
-                <button (click)="openEdit(s)" class="text-indigo-600 hover:underline text-xs">Edit</button>
-                <button (click)="deleteSubscription(s.id)" class="text-red-500 hover:underline text-xs">Delete</button>
+              <td class="px-4 py-3">
+                @if (confirmDeleteId() === s.id) {
+                  <span class="text-xs text-gray-600 dark:text-gray-400 mr-1">Sure?</span>
+                  <button (click)="confirmDelete(s.id)" class="text-red-500 hover:underline text-xs mr-2">Yes</button>
+                  <button (click)="cancelDelete()" class="text-gray-500 hover:underline text-xs">No</button>
+                } @else {
+                  <div class="flex gap-3">
+                    <button (click)="openEdit(s)" class="text-indigo-600 hover:underline text-xs">Edit</button>
+                    <button (click)="requestDelete(s.id)" class="text-red-500 hover:underline text-xs">Delete</button>
+                  </div>
+                }
               </td>
             </tr>
           }

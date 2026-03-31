@@ -14,15 +14,16 @@ export class AuthService {
   readonly isLoggedIn = computed(() => this._session() !== null);
 
   constructor() {
-    // Restore session on load
-    this.supabase.auth.getSession().then(({ data }) => {
-      this._session.set(data.session);
-    });
-
     // Keep session in sync with Supabase auth state changes
     this.supabase.auth.onAuthStateChange((_event, session) => {
       this._session.set(session);
     });
+  }
+
+  // Called once by provideAppInitializer before routing starts
+  async initialize(): Promise<void> {
+    const { data } = await this.supabase.auth.getSession();
+    this._session.set(data.session);
   }
 
   async signUp(email: string, password: string) {

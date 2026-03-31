@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, inject, signal } from '@angular/core';
+import { Component, Input, OnInit, inject, signal, output, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { SubscriptionService } from '../../core/services/subscription.service';
@@ -8,11 +8,12 @@ import { Subscription, SubscriptionInsert } from '../../shared/models/subscripti
   selector: 'app-subscription-form',
   imports: [ReactiveFormsModule],
   templateUrl: './subscription-form.component.html',
-  styleUrl: './subscription-form.component.scss'
+  styleUrl: './subscription-form.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubscriptionFormComponent implements OnInit {
   @Input() subscription: Subscription | null = null;
-  @Output() closed = new EventEmitter<void>();
+  closed = output<void>();
 
   private fb = inject(FormBuilder);
   private sub = inject(SubscriptionService);

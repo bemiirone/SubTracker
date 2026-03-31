@@ -1,11 +1,11 @@
-import { Component, OnInit, inject, computed } from '@angular/core';
+import { Component, OnInit, inject, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { differenceInDays, parseISO } from 'date-fns';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartData, ChartOptions } from 'chart.js';
 import { SubscriptionService } from '../../core/services/subscription.service';
-import { BillingCycle } from '../../shared/models/subscription.model';
+import { toMonthly } from '../../shared/utils/billing.utils';
 
 const CHART_COLOURS = [
   '#6366f1', '#f59e0b', '#10b981', '#ef4444', '#3b82f6',
@@ -16,7 +16,8 @@ const CHART_COLOURS = [
   selector: 'app-dashboard',
   imports: [CurrencyPipe, DatePipe, RouterLink, BaseChartDirective],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss'
+  styleUrl: './dashboard.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardComponent implements OnInit {
   protected sub = inject(SubscriptionService);
@@ -67,10 +68,3 @@ export class DashboardComponent implements OnInit {
   }
 }
 
-function toMonthly(cost: number, cycle: BillingCycle): number {
-  switch (cycle) {
-    case 'weekly':  return cost * 52 / 12;
-    case 'monthly': return cost;
-    case 'yearly':  return cost / 12;
-  }
-}

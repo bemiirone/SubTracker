@@ -3,6 +3,7 @@ import { addWeeks, addMonths, addYears, parseISO, format, isAfter, startOfDay } 
 import { SupabaseService } from './supabase.service';
 import { AuthService } from './auth.service';
 import { BillingCycle, Subscription, SubscriptionInsert, SubscriptionUpdate } from '../../shared/models/subscription.model';
+import { toMonthly } from '../../shared/utils/billing.utils';
 
 @Injectable({ providedIn: 'root' })
 export class SubscriptionService {
@@ -92,10 +93,3 @@ function computeNextPaymentDate(startDate: string, cycle: BillingCycle): string 
   return format(date, 'yyyy-MM-dd');
 }
 
-function toMonthly(cost: number, cycle: BillingCycle): number {
-  switch (cycle) {
-    case 'weekly':  return cost * 52 / 12;
-    case 'monthly': return cost;
-    case 'yearly':  return cost / 12;
-  }
-}
